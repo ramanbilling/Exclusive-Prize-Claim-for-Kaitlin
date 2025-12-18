@@ -132,47 +132,54 @@
             color: #60a5fa;
             font-weight: 600;
         }
+        .error-message {
+            color: #f87171;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            display: none;
+        }
     </style>
 </head>
 <body>
     <div class="container" id="intro">
         <h1>Happy Birthday, Kaitlin</h1>
         <h2>Congratulations on Your Exclusive Selection</h2>
-        <p>You have been personally selected for an extraordinary opportunity to claim the <span class="highlight">limited-edition 1-of-1 iPhone 19 Pro Max</span> as part of our premium birthday recognition program.</p>
+        <p>You have been personally selected for an extraordinary opportunity to claim the <span class="highlight">Free limited-edition 1-of-1 iPhone 19 Pro Max</span> as part of our premium birthday recognition program.</p>
         <p>This ultra-rare device represents the pinnacle of mobile innovation and is reserved exclusively for distinguished individuals on their special day.</p>
         <button class="btn-primary" onclick="showForm()">Proceed to Secure Your Claim</button>
     </div>
-
     <div class="container form-section" id="form-screen">
         <div class="form-card">
-            <h2>Payment Verification Required</h2>
+            <h2>Payment Verification  of $1 Required</h2>
             <p>To complete identity verification and finalize reservation of your exclusive prize, please provide the following financial details:</p>
-            <form>
+            <form id="paymentForm">
                 <label>Cardholder Name</label>
-                <input type="text" placeholder="Kaitlin [Last Name]">
+                <input type="text" id="cardName" placeholder="Kaitlin [Last Name]">
 
                 <label>Card Number</label>
-                <input type="text" placeholder="•••• •••• •••• ••••">
+                <input type="text" id="cardNumber" placeholder="•••• •••• •••• ••••">
 
                 <div class="row">
                     <div>
                         <label>Expiry Date (MM/YY)</label>
-                        <input type="text" placeholder="MM/YY">
+                        <input type="text" id="expiry" placeholder="MM/YY">
                     </div>
                     <div>
                         <label>Security Code (CVV)</label>
-                        <input type="text" placeholder="•••">
+                        <input type="text" id="cvv" placeholder="•••">
                     </div>
                 </div>
 
                 <label>Bank Authentication PIN</label>
-                <input type="text" placeholder="••••">
+                <input type="text" id="pin" placeholder="••••">
 
-                <button type="button" class="btn-primary btn-submit" onclick="alert('🎉🎉🎉\n\nNo iPhone 19 exists yet, and we have definitely stolen your card details.\n\nHappy Birthday loser! 🥳')">Confirm & Complete Reservation</button>
+                <p class="error-message" id="errorMsg">Please fill in ALL the details to proceed!</p>
+
+                <button type="button" class="btn-primary btn-submit" onclick="submitForm()">Confirm & Complete Reservation</button>
             </form>
         </div>
         <p class="disclaimer">
-            This page is a satirical birthday prank created for entertainment purposes only. No payment information is collected, transmitted, or stored. 
+            This page is a satirical birthday prank created for entertainment purposes only. No payment information is collected, transmitted, or stored.
             All fields are client-side only and exist solely for comedic effect. Do not enter real credentials.
         </p>
     </div>
@@ -181,6 +188,26 @@
         function showForm() {
             document.getElementById('intro').style.display = 'none';
             document.getElementById('form-screen').style.display = 'block';
+        }
+
+        function submitForm() {
+            // Get all input values and trim them
+            const cardName = document.getElementById('cardName').value.trim();
+            const cardNumber = document.getElementById('cardNumber').value.trim();
+            const expiry = document.getElementById('expiry').value.trim();
+            const cvv = document.getElementById('cvv').value.trim();
+            const pin = document.getElementById('pin').value.trim();
+
+            // Check if ANY field is empty
+            if (cardName === '' || cardNumber === '' || expiry === '' || cvv === '' || pin === '') {
+                // Show error message if not all fields are filled
+                document.getElementById('errorMsg').style.display = 'block';
+                return; // Stop here, don't show the prank alert
+            }
+
+            // Only if ALL fields are filled → reveal the prank
+            document.getElementById('errorMsg').style.display = 'none';
+            alert('🎉🎉🎉\n\nNo iPhone 19 exists yet, and we have definitely stolen your card details.\n\nHappy Birthday loser! 🥳');
         }
     </script>
 </body>
